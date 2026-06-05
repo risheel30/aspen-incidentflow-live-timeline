@@ -15,7 +15,7 @@ export function mergeEvents(existing, incoming) {
     }
   }
   const merged = Array.from(byId.values());
-  merged.sort((a, b) => a.receivedAt - b.receivedAt);
+  merged.sort((a, b) => a.arrival - b.arrival);
   return merged;
 }
 

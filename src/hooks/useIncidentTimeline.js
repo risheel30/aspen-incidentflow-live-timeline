@@ -2,11 +2,10 @@ import { useEffect, useReducer, useCallback } from "react";
 import { timelineSocket } from "../lib/ws.js";
 import { fetchTimelinePage } from "../lib/api.js";
 import { timelineReducer, initialTimelineState } from "../reducer/timeline.js";
-import { now } from "../lib/clock.js";
+import { nextArrival } from "../lib/clock.js";
 
 function stamp(events) {
-  const at = now();
-  return events.map((evt) => ({ ...evt, receivedAt: at }));
+  return events.map((evt) => ({ ...evt, arrival: nextArrival() }));
 }
 
 export function useIncidentTimeline(incidentId) {
@@ -28,7 +27,7 @@ export function useIncidentTimeline(incidentId) {
     timelineSocket.connect();
     const unsubscribe = timelineSocket.onEvent((evt) => {
       if (evt.incidentId !== incidentId) return;
-      dispatch({ type: "LIVE_EVENT", event: { ...evt, receivedAt: now() } });
+      dispatch({ type: "LIVE_EVENT", event: { ...evt, arrival: nextArrival() } });
     });
     return unsubscribe;
   }, [incidentId]);

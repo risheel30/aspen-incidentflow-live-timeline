@@ -1,13 +1,10 @@
-let offset = 0;
+let counter = 0;
 
-export function now() {
-  return Date.now() + offset;
+export function nextArrival() {
+  counter += 1;
+  return counter;
 }
 
-export function advanceClock(ms) {
-  offset += ms;
-}
-
-export function resetClock() {
-  offset = 0;
+export function resetArrival() {
+  counter = 0;
 }
